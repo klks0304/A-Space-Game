@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -102,25 +102,17 @@
 </head>
 <body>
 <div class="container">
-  <h1>🚀 1in746 — The Hidden Figures</h1>
-  <p class="subtitle">From Launch to Return · Engineering Trade-offs with Real NASA Data</p>
+    <h1>🚀 1in746 — The Hidden Figures</h1>
+  <p class="subtitle">從發射到返回 · 用真實 NASA 資料體驗太空任務的工程取捨</p>
 
   <div id="intro-screen" class="card" style="padding: 16px;">
-    <h2 style="margin: 0 0 12px; font-size: 1.4rem;">🚀 Junior Astronaut Mission Trainer</h2>
+    <h2 style="margin: 0 0 12px; font-size: 1.4rem;">太空任務模擬</h2>
     
     <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; align-items: start;">
-      <!-- 左邊：文字（較窄） -->
       <div>
-        <p style="margin: 6px 0;">You wake up in a spacecraft. The system activates — you are now an astronaut!</p>
-        <p style="margin: 8px 0;"><strong>What's going on?</strong></p>
-        <p style="margin: 6px 0;">Watch the video, or start your mission soon!</p>
-        
-        <p style="margin: 10px 0;"><strong>Your mission:</strong> Manage resources, do science, and return safely.</p>
-  
-        <div class="fact" style="margin: 12px 0; padding: 8px 12px; font-size: 0.85rem;">
-          <strong>Why “1 in 746”?</strong> Only about 746 humans have reached space. This game lets you experience that rare journey.
-        </div>
-  
+        <p style="margin: 6px 0;">管理資源、進行科學實驗，並安全返回地球。</p>
+        <p style="margin: 10px 0; font-size: 0.95rem;">觀看影片後即可開始任務。</p>
+
         <p style="margin: 8px 0; font-size: 0.85rem;">
           <a href="https://api.nasa.gov/" target="_blank">NASA Open APIs</a> · 
           <a href="https://ccmc.gsfc.nasa.gov/tools/DONKI/" target="_blank">DONKI</a> · 
@@ -129,22 +121,54 @@
           <a href="https://trek.nasa.gov/mars/" target="_blank">Mars Trek</a> · 
           <a href="https://images.nasa.gov/" target="_blank">NASA Images</a>
         </p>
-  
-        <button onclick="startBirth()" style="margin-top: 10px; font-size: 1.05rem; padding: 12px 20px;">Start Random Assignment</button>
+
+        <button onclick="startBirth()" style="margin-top: 10px; font-size: 1.05rem; padding: 12px 20px;">開始隨機分配</button>
       </div>
-  
-      <!-- 右邊：影片（較寬、較大） -->
+
       <div>
         <video id="mission-intro-video" controls playsinline preload="metadata" style="width: 100%; border-radius: 8px; max-height: 380px;">
           <source src="assets/mission-intro.mp4" type="video/mp4">
         </video>
         <div class="video-speed-controls" style="margin-top: 8px; font-size: 0.85rem; justify-content: center;">
-          <span>Speed:</span>
+          <span>速度：</span>
           <button type="button" onclick="setVideoSpeed(1)" style="padding: 4px 10px;">1x</button>
           <button type="button" onclick="setVideoSpeed(1.5)" style="padding: 4px 10px;">1.5x</button>
           <button type="button" onclick="setVideoSpeed(2)" style="padding: 4px 10px;">2x</button>
         </div>
       </div>
+    </div>
+
+    <!-- 兩個連結 -->
+    <div style="margin-top: 16px; text-align: center; font-size: 0.95rem;">
+      <a href="#" onclick="openModal('background'); return false;" style="margin: 0 12px;">設計背景</a>
+      <a href="#" onclick="openModal('designer'); return false;" style="margin: 0 12px;">設計者</a>
+    </div>
+  </div>
+
+  <!-- Modal：設計背景 -->
+  <div id="modal-background" class="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; align-items:center; justify-content:center;">
+    <div style="background:#151c30; max-width:620px; margin:40px auto; padding:24px; border-radius:12px; border:1px solid #2a3550; position:relative;">
+      <button onclick="closeModal('background')" style="position:absolute; top:12px; right:12px; background:none; color:#fff; font-size:1.4rem; border:none; cursor:pointer;">×</button>
+      <h3 style="margin-top:0;">設計背景</h3>
+      <h4 style="margin-bottom:8px;">原本的故事設定（Junior 版本）</h4>
+      <p>你醒來時發現自己在太空船裡，系統啟動了——你現在是一位太空人！</p>
+      <p>你的任務是管理資源、進行科學實驗，並安全返回地球。</p>
+      <p><strong>為什麼是「1 in 746」？</strong>因為目前大約只有 746 個人真正到達過太空。這個遊戲讓你體驗這段極為罕見的旅程。</p>
+      <hr style="border-color:#2a3550; margin:16px 0;">
+      <h4 style="margin-bottom:8px;">現在的調整說明</h4>
+      <p>本作品為 NASA 黑客松比賽的參賽作品，最終未獲名次。推測原因之一可能是不符合當時的 Junior 組別設定。然而我們非常喜歡這個遊戲的設計與理念，因此決定將它改回原本的設定，希望透過這個作品推廣太空歷史與太空教育，讓更多人認識太空。</p>
+    </div>
+  </div>
+
+  <!-- Modal：設計者 -->
+  <div id="modal-designer" class="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; align-items:center; justify-content:center;">
+    <div style="background:#151c30; max-width:480px; margin:40px auto; padding:24px; border-radius:12px; border:1px solid #2a3550; position:relative;">
+      <button onclick="closeModal('designer')" style="position:absolute; top:12px; right:12px; background:none; color:#fff; font-size:1.4rem; border:none; cursor:pointer;">×</button>
+      <h3 style="margin-top:0;">設計者</h3>
+      <p><strong>中原大學應用數學系</strong></p>
+      <p>助理教授　曾筠茜</p>
+      <p>研究生　林雨萱</p>
+      <p>專題生　徐oo、陳oo、陳oo、黃oo</p>
     </div>
   </div>
 
@@ -186,7 +210,14 @@
         <p id="mission-progress" style="margin: 4px 0 0; font-size: 0.9rem;"></p>
       </div>
     </div>
-  
+
+    function openModal(name) {
+      document.getElementById('modal-' + name).style.display = 'flex';
+    }
+    function closeModal(name) {
+      document.getElementById('modal-' + name).style.display = 'none';
+    }
+      
     <div class="columns">
       <div>
         <div class="card"><h3>System Status</h3><div id="resource-bars"></div></div>
