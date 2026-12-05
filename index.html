@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1in746 — The Hidden Figures</title>
+<style>
+  :root {
+    --bg: #0b1020; --card: #151c30; --accent: #4fc3f7; --good: #66bb6a;
+    --warn: #ffa726; --danger: #ef5350; --text: #e8eaf6;
+    --nominal: #1e2a44; --decision: #3e2a1a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+  h1 { font-size: 1.6rem; margin: 0 0 8px; }
+  .subtitle { opacity: 0.85; margin-bottom: 20px; }
+  .card { background: var(--card); border-radius: 12px; padding: 18px; margin-bottom: 16px; border: 1px solid #2a3550; transition: background 0.3s, border-color 0.3s; }
+  button { background: var(--accent); color: #000; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; margin: 4px; }
+  button.secondary { background: #3949ab; color: #fff; }
+  .bar-wrap { margin: 8px 0; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.85rem; }
+  .bar { height: 10px; background: #2a3550; border-radius: 5px; overflow: hidden; margin-top: 4px; }
+  .bar-fill { height: 100%; transition: width 0.3s; }
+  .log { max-height: 240px; overflow-y: auto; font-size: 0.9rem; background: #0e1525; padding: 10px; border-radius: 8px; }
+  .crew-vote { background: #1a2238; padding: 8px; border-radius: 8px; margin: 6px 0; font-size: 0.88rem; }
+  .hidden { display: none !important; }
+  .stage-badge { display: inline-block; background: #3949ab; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem; }
+  .fact { background: #1e2a44; padding: 8px 12px; border-left: 3px solid var(--accent); margin: 10px 0; font-size: 0.9rem; }
+  #event-area.nominal { background: var(--nominal); border-color: #3949ab; }
+  #event-area.decision { background: var(--decision); border-color: var(--warn); }
+  .status-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 10px; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 800px) { .columns { grid-template-columns: 1fr; } }
+  .quote { font-style: italic; margin: 16px 0; padding: 12px; background: #1e2a44; border-left: 4px solid var(--accent); }
+  .daily-report { color: #a5d6a7; font-style: italic; }
+  a { color: var(--accent); }
+
+  #astronaut-inspiration {
+    text-align: center;
+    background: #1a2238;
+    padding: 16px;
+    border-radius: 10px;
+  }
+  #astronaut-inspiration img {
+    width: 180px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 2px solid #4fc3f7;
+  }
+  #astronaut-inspiration .name {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin: 6px 0;
+  }
+  #astronaut-inspiration .quote {
+    font-style: italic;
+    font-size: 0.95rem;
+    margin: 8px 0;
+  }
+  #astronaut-inspiration .refs {
+    font-size: 0.8rem;
+    margin-top: 10px;
+    opacity: 0.85;
+  }
+  #astronaut-inspiration .refs a {
+    color: #4fc3f7;
+  }
+
+  .intro-video {
+  width: 100%;
+  max-width: 800px;
+  margin: 24px auto;
+  }
+
+  .intro-video video {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .video-speed-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .video-speed-controls span {
+    font-size: 14px;
+  }
+
+  .video-speed-controls button {
+    padding: 6px 14px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+      <h1>🚀 1in746 — Be One of the Astronauts</h1>
+  <p class="subtitle">綜合太空任務模擬 · 測試你在面對未知困難時的決策與反應</p>
+
+  <div id="intro-screen" class="card" style="padding: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 1.4rem;">What is this?</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; align-items: start;">
+      <div>
+        <p style="margin: 6px 0;"> 這是一個<strong>太空任務模擬</strong>。透過模擬任務的過程，做抉擇，學習太空相關知識與歷史事件。
+          點選start，系統會隨機分配你的職業、著陸點，以及任務中會遇到的事件。</p>
+        
+        <div class="fact" style="margin: 12px 0; padding: 8px 12px; font-size: 0.85rem;">
+          <strong>為什麼叫 1 in 746？</strong><br>
+          遊戲設計零改來自80億分之一。至今為止，共有約 746 人真正飛出過地球大氣層、進入太空。希望大家透過這個遊戲，學習與感受太空人的抉擇，成為那746分之1。
+        </div>
+
+        <p style="margin: 8px 0; font-size: 0.85rem;">
+          <a href="https://api.nasa.gov/" target="_blank">NASA Open APIs</a> · 
+          <a href="https://ccmc.gsfc.nasa.gov/tools/DONKI/" target="_blank">DONKI</a> · 
+          <a href="https://osdr.nasa.gov/bio/repo/" target="_blank">OSDR</a> · 
+          <a href="https://visualization.osdr.nasa.gov/radlab/gui/data-api/" target="_blank">RadLab</a> · 
+          <a href="https://trek.nasa.gov/mars/" target="_blank">Mars Trek</a> · 
+          <a href="https://images.nasa.gov/" target="_blank">NASA Images</a>
+        </p>
+
+        <button onclick="startBirth()" style="margin-top: 10px; font-size: 1.05rem; padding: 12px 20px;">開始隨機分配</button>
+      </div>
+
+      <div>
+        <video id="mission-intro-video" controls playsinline preload="metadata" style="width: 100%; border-radius: 8px; max-height: 380px;">
+          <source src="assets/mission-intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-speed-controls" style="margin-top: 8px; font-size: 0.85rem; justify-content: center;">
+          <span>速度：</span>
+          <button type="button" onclick="setVideoSpeed(1)" style="padding: 4px 10px;">1x</button>
+          <button type="button" onclick="setVideoSpeed(1.5)" style="padding: 4px 10px;">1.5x</button>
+          <button type="button" onclick="setVideoSpeed(2)" style="padding: 4px 10px;">2x</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 兩個連結 -->
+    <div style="margin-top: 16px; text-align: center; font-size: 0.95rem;">
+      <a href="#" onclick="openModal('background'); return false;" style="margin: 0 12px;">設計背景</a>
+      <a href="#" onclick="openModal('designer'); return false;" style="margin: 0 12px;">設計者</a>
+    </div>
+  </div>
+
+  <!-- Modal：設計背景 -->
+    <div id="modal-background" class="modal" onclick="closeModal('background')" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; align-items:center; justify-content:center;">
+      <div onclick="event.stopPropagation()" style="background:#151c30; max-width:620px; margin:40px auto; padding:24px; border-radius:12px; border:1px solid #2a3550; position:relative;">
+        <button onclick="closeModal('background')" style="position:absolute; top:12px; right:12px; background:none; color:#fff; font-size:1.4rem; border:none; cursor:pointer;">×</button>
+          <h3 style="margin-top:0;">設計背景</h3>
+          <h4 style="margin-bottom:8px;">NASA黑客松2026 的故事設定（Junior 版本）</h4>
+          <p>你醒來時發現自己在太空船裡，系統啟動了——你現在是一位太空人！</p>
+          <p>你的任務是管理資源、進行科學實驗，並安全返回地球。</p>
+          <p><strong>為什麼是「1 in 746」？</strong>因為目前大約只有 746 個人真正到達過太空。這個遊戲讓你體驗這段極為罕見的旅程。</p>
+          <hr style="border-color:#2a3550; margin:16px 0;">
+          <h4 style="margin-bottom:8px;">現在的調整說明</h4>
+          <p>本作品由80億分之一作為靈感，為 NASA 黑客松比賽 Build a Junior Astronaut Mission Trainer 的參賽作品。
+            雖然最終未獲得名次（推測原因之一可能是不符合當時的 Junior 組別設定），而我們非常喜歡這個遊戲的設計與理念，因此決定將它改回原本的中文設定，
+            希望透過這個作品像台灣的大眾介紹與推廣太空歷史與太空教育，讓更多人認識太空的故事、事件與歷史人物。</p>
+        </div>
+      </div>
+
+  <!-- Modal：設計者 -->
+  <div id="modal-designer" class="modal" onclick="closeModal('designer')" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; align-items:center; justify-content:center;">
+    <div onclick="event.stopPropagation()" style="background:#151c30; max-width:480px; margin:40px auto; padding:24px; border-radius:12px; border:1px solid #2a3550; position:relative;">
+      <button onclick="closeModal('designer')" style="position:absolute; top:12px; right:12px; background:none; color:#fff; font-size:1.4rem; border:none; cursor:pointer;">×</button>
+      <h3 style="margin-top:0;">設計者</h3>
+      <p><strong>中原大學應用數學系</strong></p>
+      <p>助理教授　曾筠茜</p>
+      <p>研究生　林雨萱</p>
+      <p>專題生　徐oo、陳oo、陳oo、黃oo</p>
+    </div>
+  </div>
+
+  <div id="birth-result" class="card hidden">
+    <h2>Your Mission Identity</h2>
+    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start;">
+      <!-- 左邊：任務資訊 -->
+      <div id="birth-info"></div>
+  
+      <!-- 右邊：太空人 -->
+      <div id="astronaut-inspiration" style="text-align: center;">
+        <p style="margin: 0 0 10px; font-size: 0.95rem; opacity: 0.9;">
+          See who is cheering you on!
+        </p>
+      </div>
+    </div>
+    <button onclick="startMission()" style="margin-top: 16px;">Confirm and Launch</button>
+  </div>
+  
+  <div id="game-screen" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <span id="stage-badge" class="stage-badge">01 Launch & Early Orbit</span>
+          <span id="sol-display" style="margin-left:12px;">Sol 0</span>
+        </div>
+        <div>
+          <button class="secondary" onclick="togglePause()">⏸ Pause</button>
+          <button class="secondary" onclick="setSpeed(1)">1×</button>
+          <button class="secondary" onclick="setSpeed(2)">2×</button>
+          <button class="secondary" onclick="setSpeed(4)">4×</button>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; margin: 8px 0;">
+      <img id="player-avatar" src="" alt="Avatar" 
+           style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #4fc3f7;">
+      <div>
+        <p id="player-info" style="margin: 0;"></p>
+        <p id="mission-progress" style="margin: 4px 0 0; font-size: 0.9rem;"></p>
+      </div>
+    </div>
+
+      
+    <div class="columns">
+      <div>
+        <div class="card"><h3>System Status</h3><div id="resource-bars"></div></div>
+        <div class="card"><h3>Focus</h3><div id="focus-buttons"></div></div>
+      </div>
+      <div>
+        <div class="card"><h3>Mission Log</h3><div id="log" class="log"></div></div>
+        <div id="event-area" class="card nominal">
+          <div class="status-title" id="status-title">All systems nominal</div>
+          <div id="event-content">No immediate action required.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <div id="end-screen" class="card hidden">
+    <h2 id="end-title"></h2>
+    <div id="end-summary" class="end-summary"></div>
+    <button onclick="location.reload()">Start Over</button>
+  </div>
+</div>
+
+<script>
+function setVideoSpeed(speed) {
+  const video = document.getElementById("mission-intro-video");
+  const speedDisplay = document.getElementById("current-video-speed");
+
+  video.playbackRate = speed;
+  speedDisplay.textContent = speed.toFixed(1) + "x";
+}
+
+function openModal(name) {
+document.getElementById('modal-' + name).style.display = 'flex';
+}
+function closeModal(name) {
+document.getElementById('modal-' + name).style.display = 'none';
+}
+  
+// ========== PUT YOUR NASA API KEY HERE ==========
+const NASA_API_KEY = "DEMO_KEY";
+// ===============================================
+
+const professions = [
+  { name: "太空工程師", commanderChance: 0.28 },
+  { name: "科學家", commanderChance: 0.18 },
+  { name: "飛行員", commanderChance: 0.35 },
+  { name: "醫師", commanderChance: 0.12 },
+  { name: "地質學家", commanderChance: 0.08 }
+];
+
+const locations = [
+  {
+    name: "國際太空站",
+    type: "station",
+    special: "微重力實驗",
+    experimentTarget: 6,
+    experimentDays: 6,
+    totalDays: 9,
+    stageDays: {
+      arrival: 2, survival: 3, science: 3, return: 8, end: 9
+    }
+  },
+  {
+    name: "寧靜海（月球）",
+    type: "moon",
+    special: "輻射與能源挑戰",
+    experimentTarget: 8,
+    experimentDays: 8,
+    totalDays: 16,
+    stageDays: {
+      arrival: 4, survival: 6, science: 6, return: 14, end: 16
+    }
+  },
+  {
+    name: "月球南極",
+    type: "moon",
+    special: "可能存在水冰",
+    experimentTarget: 8,
+    experimentDays: 8,
+    totalDays: 16,
+    stageDays: {
+      arrival: 4, survival: 6, science: 6, return: 14, end: 16
+    }
+  },
+  {
+    name: "蓋爾坑（火星）",
+    type: "mars",
+    special: "長期生存挑戰",
+    experimentTarget: 12,
+    experimentDays: 12,
+    totalDays: 27,
+    stageDays: {
+      arrival: 7, survival: 10, science: 10, return: 22, end: 27
+    }
+  },
+  {
+    name: "傑澤羅坑（火星）",
+    type: "mars",
+    special: "資源循環利用",
+    experimentTarget: 12,
+    experimentDays: 12,
+    totalDays: 27,
+    stageDays: {
+      arrival: 7, survival: 10, science: 10, return: 22, end: 27
+    }
+  }
+];
+
+const stages = [
+  { id: 1, name: "發射與前期繞行" },
+  { id: 2, name: "抵達與基地建設" },
+  { id: 3, name: "生存" },
+  { id: 4, name: "科學探索" },
+  { id: 5, name: "準備回程" },
+  { id: 6, name: "返回地球" }
+];
+
+const focuses = [
+  {
+    id: 'life',
+    name: '生命支援',
+    shortDesc: '維持可呼吸的空氣與乾淨的水。',
+    description: '維護提供船員可呼吸空氣與乾淨水源的系統。這些系統是任務期間維持全體人員生存的關鍵。',
+    whenToUse: '當氧氣或水量偏低時使用。',
+    effect: { oxygen: 3, water: 2, power: -2 }
+  },
+  {
+    id: 'power',
+    name: '電力',
+    shortDesc: '恢復船員的電力儲備。',
+    description: '專注於任務的電力供應。電力用於運作設備、生命支援系統與科學儀器。',
+    whenToUse: '當電力水位偏低時使用。',
+    effect: { power: 5, oxygen: -1 }
+  },
+  {
+    id: 'food',
+    name: '食物生產',
+    shortDesc: '維持船員的食物供應。',
+    description: '種植並管理船員的食物。食物生產需要消耗水與電力，因此必須謹慎平衡資源。',
+    whenToUse: '當食物供應下降時使用。',
+    effect: { food: 4, water: -2, power: -1 }
+  },
+  {
+    id: 'shield',
+    name: '輻射防護',
+    shortDesc: '強化對抗太空輻射的保護。',
+    description: '提升輻射屏蔽以保護船員免受有害太空輻射。這在太陽風暴與地表探索期間尤其重要。',
+    whenToUse: '當輻射防護成為隱憂時使用。',
+    effect: { shield: 4, power: -2 }
+  },
+  {
+    id: 'explore',
+    name: '科學研究',
+    shortDesc: '支援研究並提升船員士氣。',
+    description: '投入時間與資源進行科學活動。研究工作需要消耗電力，但有意義的進展能幫助維持船員士氣。',
+    whenToUse: '當船員需要專注於研究活動或士氣時使用。',
+    effect: { power: -3, morale: 3 }
+  }
+];
+
+const successQuotes = [
+  { 
+    quote: "That's one small step for man, one giant leap for mankind.", 
+    author: "Neil Armstrong",
+    image: "https://www.nasa.gov/wp-content/uploads/2023/03/464436main_S69-31741_full.jpg"
+  },
+  { 
+    quote: "The Earth is the cradle of humanity, but mankind cannot stay in the cradle forever.", 
+    author: "Konstantin Tsiolkovsky",
+    image: "https://images-assets.nasa.gov/image/S85-41007/S85-41007~medium.jpg"
+  },
+  { 
+    quote: "I would like to be remembered as someone who was not afraid to do what she wanted to do.", 
+    author: "Sally Ride",
+    image: "https://images-assets.nasa.gov/image/S85-41007/S85-41007~medium.jpg"
+  },
+  { 
+    quote: "Spaceflight is not about the destination, it's about the journey and what we learn along the way.", 
+    author: "Peggy Whitson",
+    image: "https://images-assets.nasa.gov/image/iss016e014181/iss016e014181~medium.jpg"
+  },
+  { 
+    quote: "Never limit yourself because of others’ limited imagination; never limit others because of your own limited imagination.", 
+    author: "Mae Jemison",
+    image: "https://images-assets.nasa.gov/image/S92-40463/S92-40463~medium.jpg"
+  },
+  { 
+    quote: "The young people are going to be the ones to take us on to more exciting adventures.", 
+    author: "Eileen Collins",
+    image: "https://images-assets.nasa.gov/image/S85-41007/S85-41007~medium.jpg"
+  },
+  { 
+    quote: "I always say to people, do what scares you.", 
+    author: "Christina Koch",
+    image: "https://images-assets.nasa.gov/image/NHQ202009160004/NHQ202009160004~medium.jpg"
+  },
+  { 
+    quote: "We came all this way to explore the Moon, and the most important thing is that we discovered the Earth.", 
+    author: "William Anders",
+    image: "https://images-assets.nasa.gov/image/as08-14-2383/as08-14-2383~medium.jpg"
+  },
+  { 
+    quote: "We leave as we came, and, God willing, we shall return, with peace and hope for all mankind.", 
+    author: "Eugene Cernan",
+    image: "https://images-assets.nasa.gov/image/S72-48824/S72-48824~medium.jpg"
+  }
+];
+
+const failureQuotes = [
+  { 
+    quote: "Space is hard. Every mission teaches us something.", 
+    author: "NASA Lessons Learned",
+    image: "https://www.nasa.gov/wp-content/uploads/2024/01/moon-landing-l-6-months-6-apollo-8-earthrise-photo-as08-14-2383.jpg"
+  },
+  { 
+    quote: "We choose to go to the Moon not because it is easy, but because it is hard.", 
+    author: "John F. Kennedy",
+    image: "https://images-assets.nasa.gov/image/as11-40-5874/as11-40-5874~medium.jpg"
+  },
+  { 
+    quote: "The important achievement of Apollo was demonstrating that humanity is not forever chained to this planet.", 
+    author: "Neil Armstrong",
+    image: "https://www.nasa.gov/wp-content/uploads/2023/03/464436main_S69-31741_full.jpg"
+  }
+];
+
+const state = {
+  sol: 0, running: false, paused: false, speed: 1, interval: null,
+  stage: 1,focus: null,
+    // 由 missionExperiments 的完成狀態同步計算
+    experimentsDone: 0,
+    maxExperiments: 0,
+    
+    // 本次任務的唯一研究清單
+    missionExperiments: [],
+
+    // 第二批：活動佇列，一次只顯示一張卡片
+    missionQueue: [],
+    waitingForReady: false,
+    processingQueue: false,
+    
+    // 防止重複點擊舊按鈕
+    interactionSerial: 0,
+    activeInteractionToken: null,
+  
+    // 達到 60% 所需完成數
+    minimumExperiments: 0,
+  
+  profession: null, location: null, isCommander: false,
+  resources: { oxygen: 100, power: 85, food: 90, shield: 75, morale: 88, water: 95 },
+  radiationExposure: 0,         
+  highExposureAlertShown: false, 
+  expectedTotalDays: 0,
+  stageDays: null,
+  log: [],
+  decisions: [],
+  usedEvents: new Set(),
+  usedNarratives: new Set(),
+  pendingFollowUps: [],
+  humorousEventsTriggered: 0, maxHumorousTotal: 2,
+  solarActivity: { active: false, info: "" },
+  apod: null,
+
+  // NASA 資料載入狀態
+  donki: [],
+  donkiStatus: "idle",
+  apodStatus: "idle",
+  
+  // 每日報告：一天只寫入一次
+  lastDailyReportDay: -1,
+  
+  // 記錄當天開始時的資源，用來計算實際變化
+  dayStartResources: null,
+  crew: [
+    { role: "工程師", priority: "電力與設備", bias: "power" },
+    { role: "醫師", priority: "成員生命安全", bias: "safety" },
+    { role: "科學家", priority: "科學成果回報", bias: "science" }
+  ]
+};
+
+// ---------- NASA API ----------
+async function checkDONKI() {
+  state.donkiStatus = "loading";
+  state.donki = [];
+
+  try {
+    const end = new Date();
+    const start = new Date(end);
+
+    start.setUTCDate(start.getUTCDate() - 30);
+
+    const startDate = start.toISOString().slice(0, 10);
+    const endDate = end.toISOString().slice(0, 10);
+
+    const url =
+      `https://api.nasa.gov/DONKI/SEP?startDate=${startDate}` +
+      `&endDate=${endDate}` +
+      `&api_key=${encodeURIComponent(NASA_API_KEY)}`;
+
+    const res = await fetch(url);
+
+    if (!res.ok) {
+      throw new Error(`DONKI HTTP ${res.status}`);
+    }
+
+    const data = await res.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("Invalid DONKI response");
+    }
+
+    state.donki = data.map(event => ({
+      id: event.sepID || "",
+      date: event.eventTime || "",
+      instruments: event.instruments || [],
+      source: event.link || "",
+      type: "SEP"
+    }));
+
+    state.donkiStatus = "loaded";
+
+  } catch (error) {
+    state.donki = [];
+    state.donkiStatus = "error";
+
+    console.warn(
+      "DONKI unavailable:",
+      error.message
+    );
+  }
+}
+
+async function fetchAPOD() {
+  state.apodStatus = "loading";
+  state.apod = null;
+
+  try {
+    const url =
+      "https://api.nasa.gov/planetary/apod" +
+      `?api_key=${encodeURIComponent(NASA_API_KEY)}`;
+
+    const res = await fetch(url);
+
+    if (!res.ok) {
+      throw new Error(`APOD HTTP ${res.status}`);
+    }
+
+    const data = await res.json();
+
+    if (!data.title || !data.url) {
+      throw new Error("Invalid APOD response");
+    }
+
+    state.apod = {
+      title: data.title,
+      url: data.url,
+      explanation: data.explanation || "",
+      date: data.date || "",
+      media_type: data.media_type || "image"
+    };
+
+    state.apodStatus = "loaded";
+
+  } catch (error) {
+    state.apod = null;
+    state.apodStatus = "error";
+
+    console.warn(
+      "APOD unavailable:",
+      error.message
+    );
+  }
+}
+  
+function setEventStatus(mode, title, contentHtml) {
+  const area = document.getElementById('event-area');
+  const titleEl = document.getElementById('status-title');
+  const contentEl = document.getElementById('event-content');
+  area.classList.remove('nominal', 'decision');
+  area.classList.add(mode);
+  titleEl.textContent = title;
+  contentEl.innerHTML = contentHtml || '';
+}
+
+function showReadyPrompt(question, message) {
+  if (
+    !state.running ||
+    window._currentEvent ||
+    state.waitingForReady
+  ) return;
+
+  state.paused = true;
+  state.waitingForReady = true;
+
+  const token = ++state.interactionSerial;
+  state.activeInteractionToken = token;
+
+  setEventStatus("decision", question, `
+    <p>${message}</p>
+    <button onclick="playerIsReady(${token})">
+      Continue
+    </button>
+  `);
+}
+
+function playerIsReady(token) {
+  if (
+    !state.running ||
+    !state.waitingForReady ||
+    token !== state.activeInteractionToken
+  ) return;
+
+  state.waitingForReady = false;
+  state.activeInteractionToken = null;
+
+  processMissionQueue();
+}
+
+const inspirationalAstronauts = [
+  {
+    name: "Sally Ride",
+    title: "First American Woman in Space",
+    quote: "Keep interested in science and do well in your math and science classes.",
+    image: "https://images-assets.nasa.gov/image/S85-41007/S85-41007~medium.jpg",
+    imagePage: "https://images.nasa.gov/details-S85-41007",
+    quotePage: "https://www.nasa.gov/image-article/sally-ride/"
+  },
+  {
+    name: "Sunita Williams",
+    title: "ISS Commander & Spacewalker",
+    quote: "The best part of being in space is looking back at Earth.",
+    image: "https://images-assets.nasa.gov/image/jsc2005e02663/jsc2005e02663~medium.jpg",
+    imagePage: "https://images.nasa.gov/details/jsc2005e02663",
+    quotePage: "https://www.nasa.gov/astronauts/biographies/sunita-l-williams/"
+  },
+  {
+    name: "Mae Jemison",
+    title: "First African American Woman in Space",
+    quote: "Never limit yourself because of others’ limited imagination.",
+    image: "https://images-assets.nasa.gov/image/S92-40463/S92-40463~medium.jpg",
+    imagePage: "https://images.nasa.gov/details-S92-40463",
+    quotePage: "https://www.nasa.gov/image-article/mae-jemison/"
+  },
+  {
+    name: "Kalpana Chawla",
+    title: "First South Asian American Woman in Space",
+    quote: "This is just something I wanted to do.",
+    image: "https://images-assets.nasa.gov/image/KSC-02pd1127/KSC-02pd1127~medium.jpg",
+    imagePage: "https://images.nasa.gov/details/KSC-02pd1127",
+    quotePage: "https://www.nasa.gov/image-article/kalpana-chawla/"
+  },
+  {
+    name: "Ellison Onizuka",
+    title: "First Asian American in Space",
+    quote: "Your vision is not limited by what your eye can see, but by what your mind can imagine.",
+    image: "https://images-assets.nasa.gov/image/S86-25964/S86-25964~medium.jpg",
+    imagePage: "https://images.nasa.gov/details-S86-25964",
+    quotePage: "https://www.nasa.gov/image-article/ellison-onizuka-first-asian-american-space/"
+  },
+  {
+    name: "Guion Bluford",
+    title: "First African American in Space",
+    quote: "I wanted to set the standard and do the best job possible.",
+    image: "https://www.nasa.gov/wp-content/uploads/2023/03/536519main_portrait_full.jpg",
+    imagePage: "https://www.nasa.gov/image-detail/portrait-of-astronaut-guion-bluford/",
+    quotePage: "https://www.psucollegian.com/news/campus/penn-state-alum-nasa-astronaut-guion-bluford-reflects-on-his-role-as-the-first-african/article_bf3908d6-5c30-11ea-978d-b774e120ddc0.html"
+  },
+  {
+    name: "Peggy Whitson",
+    title: "Most Time in Space (American Woman)",
+    quote: "The more we explore, the more we discover.",
+    image: "https://images-assets.nasa.gov/image/iss016e014181/iss016e014181~medium.jpg",
+    imagePage: "https://www.nasa.gov/former-astronaut-peggy-whitson/",
+    quotePage: "https://www.nasa.gov/former-astronaut-peggy-whitson/"
+  },
+  {
+    name: "Jessica Meir",
+    title: "Spacewalker",
+    quote: "Believe in yourself and keep working hard.",
+    image: "https://www.nasa.gov/wp-content/uploads/2023/03/jsc2019e053727.jpg",
+    imagePage: "https://www.nasa.gov/image-article/expedition-61-crewmember-jessica-meir-of-nasa-2/",
+    quotePage: "https://www.nasa.gov/astronauts/biographies/jessica-u-meir/"
+  },
+  {
+    name: "Christina Koch",
+    title: "Longest Spaceflight by a Woman",
+    quote: "Keep learning and stay curious. You can do amazing things.",
+    image: "https://images-assets.nasa.gov/image/NHQ202009160004/NHQ202009160004~medium.jpg",
+    imagePage: "https://images.nasa.gov/details/NHQ202009160004",
+    quotePage: "https://www.nasa.gov/humans-in-space/astronauts/christina-koch/"
+  },
+  {
+    name: "Scott Kelly",
+    title: "Year in Space",
+    quote: "From space, Earth looks very beautiful and very fragile. We should take care of it.",
+    image: "https://images-assets.nasa.gov/image/iss044e000123/iss044e000123~medium.jpg",
+    imagePage: "https://images.nasa.gov/",
+    quotePage: "https://www.nasa.gov/humans-in-space/astronauts/scott-j-kelly/"
+  },
+  {
+    name: "Chris Hadfield",
+    title: "First Canadian Commander of the ISS",
+    quote: "If you want to be an astronaut, start by being good at what you love.",
+    image: "https://images-assets.nasa.gov/image/s97-00690/s97-00690~medium.jpg",
+    imagePage: "https://images.nasa.gov/details-s97-00690",
+    quotePage: "https://www.asc-csa.gc.ca/eng/astronauts/canadian/active/bio-chris-hadfield.asp"
+  },
+  {
+    name: "Victor Glover",
+    title: "First Black Astronaut on a Long-duration ISS Mission",
+    quote: "Do your best and keep learning. You can achieve great things.",
+    image: "https://images-assets.nasa.gov/image/NHQ202009150002/NHQ202009150002~medium.jpg",
+    imagePage: "https://images.nasa.gov/details/NHQ202009150002",
+    quotePage: "https://www.nasa.gov/people/victor-j-glover-jr/"
+  },
+];
+  
+function startBirth() {
+  state.profession = professions[
+    Math.floor(Math.random() * professions.length)
+  ];
+
+  state.location = locations[
+    Math.floor(Math.random() * locations.length)
+  ];
+
+  state.expectedTotalDays = state.location.totalDays;
+  state.stageDays = { ...state.location.stageDays };
+
+  state.isCommander =
+    Math.random() < state.profession.commanderChance;
+
+  state.missionExperiments = buildMissionExperiments(
+    state.location
+  );
+
+  syncExperimentCounts();
+
+  document.getElementById("intro-screen")
+    .classList.add("hidden");
+
+  document.getElementById("birth-result")
+    .classList.remove("hidden");
+
+  const phaseLabels = {
+    outbound: "On the way",
+    destination: "At the destination",
+    return: "On the way home"
+  };
+
+  const phaseSummary = [
+    "outbound",
+    "destination",
+    "return"
+  ].map(phase => {
+    const count = state.missionExperiments.filter(
+      exp => exp.phase === phase
+    ).length;
+
+    return `${phaseLabels[phase]}: ${count}`;
+  }).join(" · ");
+
+  document.getElementById("birth-info").innerHTML = `
+    <p><strong>Profession:</strong> ${state.profession.name}</p>
+    <p><strong>Destination:</strong> ${state.location.name}</p>
+
+    <p><strong>Role:</strong>
+      ${state.isCommander
+        ? '<span style="color:#ffa726">Commander</span>'
+        : "Crew Member"}
+    </p>
+
+    <p><strong>Estimated Total Mission Time:</strong>
+      ${state.expectedTotalDays} sols
+    </p>
+
+    <p><strong>Research Activities:</strong>
+      ${state.maxExperiments} across the whole mission
+    </p>
+
+    <p><strong>Science Goal:</strong>
+      Complete at least ${state.minimumExperiments}
+      of ${state.maxExperiments} activities.
+    </p>
+
+    <p><small>${phaseSummary}</small></p>
+  `;
+
+  const astro = inspirationalAstronauts[
+    Math.floor(Math.random() * inspirationalAstronauts.length)
+  ];
+  
+  document.getElementById("astronaut-inspiration").innerHTML = `
+    <p style="margin: 0 0 10px; font-size: 0.95rem; opacity: 0.9;">
+      See who is cheering you on!
+    </p>
+    <img src="${astro.image}" alt="${astro.name}">
+    <div class="name">${astro.name}</div>
+    <div style="font-size:0.85rem; opacity:0.9;">${astro.title}</div>
+    <div class="quote">“${astro.quote}”</div>
+    <div class="refs">
+      <a href="${astro.imagePage}" target="_blank">Photo</a> · 
+      <a href="${astro.quotePage}" target="_blank">Quote</a>
+    </div>
+  `;
+}
+
+async function startMission() {
+  if (state.running || !state.location) return;
+  
+  state.missionQueue = [];
+  state.lastDailyReportDay = -1;
+  state.dayStartResources = null;
+  state.waitingForReady = false;
+  state.processingQueue = false;
+  state.paused = false;
+  state.activeInteractionToken = null;
+
+  window._currentEvent = null;
+  window._crewOpinions = null;
+
+  document.getElementById("birth-result")
+    .classList.add("hidden");
+
+  document.getElementById("game-screen")
+    .classList.remove("hidden");
+
+  document.getElementById("player-info").textContent =
+    `${state.profession.name} · ${state.location.name}`;
+  const avatars = [
+    "image/a.jpg",
+    "image/b.jpg",
+    "image/c.jpg",
+    "image/d.jpg",
+    "image/e.jpg",
+    "image/f.jpg"
+  ];
+  
+  const randomAvatar = avatars[Math.floor(Math.random() * avatars.length)];
+  document.getElementById("player-avatar").src = randomAvatar;
+    
+  updateStage();
+  renderBars();
+  renderFocusButtons();
+  updateProgress();
+
+  addLog(
+    "Mission launched. Checking NASA space weather data..."
+  );
+
+  addLog(
+    `Destination: ${state.location.name}. ` +
+    `Planned time: ${state.expectedTotalDays} sols.`,
+    true
+  );
+
+  checkDONKI();
+  fetchAPOD();
+
+  setEventStatus(
+    "nominal",
+    "All systems nominal",
+    "No immediate action required."
+  );
+
+  state.running = true;
+  state.interval = setInterval(tick, 1000);
+}
+
+function updateStage() {
+  const s = stages.find(x => x.id === state.stage);
+  document.getElementById('stage-badge').textContent = `0${s.id} ${s.name}`;
+}
+function updateProgress() {
+  syncExperimentCounts();
+
+  const pending = state.missionExperiments.filter(
+    exp => exp.status === "pending"
+  ).length;
+
+  const cancelled = state.missionExperiments.filter(
+    exp => exp.status === "cancelled"
+  ).length;
+
+  const percent = state.maxExperiments > 0
+    ? Math.floor(
+        state.experimentsDone / state.maxExperiments * 100
+      )
+    : 0;
+
+  document.getElementById("mission-progress").textContent =
+    `Research: ${state.experimentsDone} / ${state.maxExperiments} ` +
+    `(${percent}%) · Goal: ${state.minimumExperiments} completed · ` +
+    `Remaining: ${pending} · Cancelled: ${cancelled}`;
+}
+
+// ---------- 研究排程與活動佇列 ----------
+
+function getResearchPhase() {
+  if (state.stage === 1) return "outbound";
+
+  if (state.stage >= 2 && state.stage <= 4) {
+    return "destination";
+  }
+
+  if (state.stage === 5) return "return";
+
+  return null;
+}
+
+function getResearchDeadline(exp) {
+  if (exp.phase === "outbound") {
+    return state.stageDays.arrival - 1;
+  }
+
+  if (exp.phase === "destination") {
+    return state.stageDays.return - 1;
+  }
+
+  return state.stageDays.end - 1;
+}
+
+function cancelExperiment(id, reason) {
+  const exp = state.missionExperiments.find(
+    item => item.id === id
+  );
+
+  if (!exp || exp.status !== "pending") return false;
+
+  exp.status = "cancelled";
+  exp.cancelledDay = state.sol;
+  exp.cancelReason = reason;
+
+  updateProgress();
+
+  addLog(
+    `Research cancelled: ${exp.name}. ${reason}`,
+    true
+  );
+
+  return true;
+}
+
+function getMissingResearchResources(exp) {
+  // 基礎研究使用預留器材，不受挑戰研究門檻限制。
+  if (exp.category === "basic") return [];
+
+  return Object.entries(exp.requirements || {})
+    .filter(([key, minimum]) =>
+      (state.resources[key] ?? 0) < minimum
+    )
+    .map(([key, minimum]) =>
+      `${key}: need ${minimum}, ` +
+      `have ${Math.floor(state.resources[key] ?? 0)}`
+    );
+}
+
+function queueDueResearch() {
+  const phase = getResearchPhase();
+
+  for (const exp of state.missionExperiments) {
+    if (exp.status !== "pending") continue;
+
+    if (state.sol > getResearchDeadline(exp)) {
+      cancelExperiment(
+        exp.id,
+        "The time window for this activity has closed."
+      );
+      continue;
+    }
+
+    if (
+      exp.phase !== phase ||
+      exp.scheduledDay > state.sol ||
+      (exp.nextAttemptDay ?? exp.scheduledDay) > state.sol ||
+      exp.lastOfferedDay === state.sol
+    ) continue;
+
+    const alreadyQueued = state.missionQueue.some(
+      item =>
+        item.kind === "research" &&
+        item.experimentId === exp.id
+    );
+
+    if (alreadyQueued) continue;
+
+    state.missionQueue.push({
+      kind: "research",
+      experimentId: exp.id
+    });
+  }
+}
+
+function processMissionQueue() {
+  if (
+    !state.running ||
+    state.processingQueue ||
+    state.waitingForReady ||
+    window._currentEvent
+  ) return;
+
+  state.processingQueue = true;
+
+  try {
+    while (state.missionQueue.length && state.running) {
+      const item = state.missionQueue.shift();
+
+      if (item.kind === "milestone") {
+        showReadyPrompt(item.title, item.message);
+        return;
+      }
+
+      if (item.kind === "research") {
+        const exp = state.missionExperiments.find(
+          e => e.id === item.experimentId
+        );
+
+        if (!exp || exp.status !== "pending") continue;
+
+        if (
+          exp.phase !== getResearchPhase() ||
+          state.sol > getResearchDeadline(exp)
+        ) {
+          cancelExperiment(
+            exp.id,
+            "The time window for this activity has closed."
+          );
+          continue;
+        }
+
+        const ev = getOSDRDecisionEvent(exp.id);
+        if (!ev) continue;
+
+        exp.lastOfferedDay = state.sol;
+
+        showEvent(ev);
+        return;
+      }
+
+      if (item.kind === "radiation") {
+        showHighExposureAlert();
+        return;
+      }
+
+      if (item.kind === "random") {
+        // 等研究處理完，再根據當時狀態建立隨機事件。
+        triggerRandomEvent();
+
+        if (window._currentEvent) return;
+      }
+    }
+
+    if (state.running) {
+      tryOSDRDailyReport();
+    
+      state.paused = false;
+    
+      setEventStatus(
+        "nominal",
+        "All systems nominal",
+        "Ready for the next mission sol."
+      );
+    }
+    
+  } finally {
+    state.processingQueue = false;
+  }
+}
+
+function checkMissionResources() {
+  const criticalResources = ["oxygen", "power", "food", "water"];
+
+  for (const key of criticalResources) {
+    const value = state.resources[key];
+
+    if (!Number.isFinite(value) || value <= 0) {
+      endMission(
+        false,
+        `Critical system “${key}” collapsed.`
+      );
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function tick() {
+  if (!state.running || state.paused) return;
+
+  for (let i = 0; i < state.speed; i++) {
+    if (!state.running || state.paused) break;
+
+    advanceOneSol();
+  }
+
+  document.getElementById("sol-display").textContent =
+    `Sol ${state.sol}`;
+
+  renderBars();
+}
+
+function advanceOneSol() {
+  if (
+    !state.running ||
+    state.paused ||
+    state.waitingForReady ||
+    window._currentEvent ||
+    state.missionQueue.length
+  ) return;
+
+  const sd = state.stageDays;
+  if (!sd) return;
+
+  state.dayStartResources = { ...state.resources };
+
+  state.sol++;
+
+  const dailyCosts = {
+    oxygen: 1.3,
+    power: 1,
+    food: 1.1,
+    water: 0.9,
+    shield: 0.2,
+    morale: 0.15
+  };
+  
+  // 士氣低落時，生存資源消耗增加 10%。
+  const moralePenalty =
+    state.resources.morale <= 50 ? 1.1 : 1;
+  
+  // Shield 和 Morale 維持原本消耗，避免懲罰無限累積。
+  for (const [key, cost] of Object.entries(dailyCosts)) {
+    const multiplier =
+      ["oxygen", "power", "food", "water"].includes(key)
+        ? moralePenalty
+        : 1;
+  
+    state.resources[key] = Math.max(
+      0,
+      state.resources[key] - cost * multiplier
+    );
+  }
+
+  const protection = state.resources.shield / 100;
+
+  // Shield 歸零時，每個 Sol 額外增加 5 點輻射暴露。
+  const shieldPenalty =
+    state.resources.shield <= 0 ? 5 : 0;
+  
+  state.radiationExposure = Math.min(
+    100,
+    state.radiationExposure +
+      0.55 * (1 - protection) +
+      shieldPenalty
+  );
+
+  if (state.focus) {
+    const focus = focuses.find(
+      f => f.id === state.focus
+    );
+
+    if (focus) {
+      for (const [key, value] of Object.entries(focus.effect)) {
+        state.resources[key] = Math.min(
+          100,
+          Math.max(0, state.resources[key] + value)
+        );
+      }
+    }
+  }
+
+  // 資源已耗盡時，不能先宣告返航成功或發放研究成果。
+  if (!checkMissionResources()) return;
+
+  if (state.stage === 1 && state.sol >= sd.arrival) {
+    state.stage = 2;
+
+    addLog(
+      `Arrived at ${state.location.name}. Setup begins.`,
+      true
+    );
+
+    state.missionQueue.push({
+      kind: "milestone",
+      title: "We have arrived!",
+      message: state.location.type === "station"
+        ? "Docking is complete. Let's prepare the station research."
+        : "Landing is complete. Let's prepare the base."
+    });
+  }
+
+  if (state.stage === 2 && state.sol >= sd.survival) {
+    state.stage = 3;
+
+    addLog(
+      "Base setup complete. Survival systems are ready.",
+      true
+    );
+  }
+
+  if (state.stage === 3 && state.sol >= sd.science) {
+    state.stage = 4;
+
+    addLog("Destination research begins.", true);
+
+    state.missionQueue.push({
+      kind: "milestone",
+      title: "Ready to do science?",
+      message: "Your research activities are ready. Let's explore!"
+    });
+  }
+
+  if (state.stage === 4 && state.sol >= sd.return) {
+    state.stage = 5;
+
+    addLog(
+      "The destination research period is over. Return journey begins.",
+      true
+    );
+
+    state.missionQueue.push({
+      kind: "milestone",
+      title: "Ready to go home?",
+      message:
+        "The crew is heading home. Return-journey research comes next."
+    });
+  }
+
+  if (state.stage === 5 && state.sol >= sd.end) {
+  state.stage = 6;
+  updateStage();
+
+  // 結束時取消尚未完成的研究
+  for (const exp of state.missionExperiments) {
+    if (exp.status === "pending") {
+      cancelExperiment(
+        exp.id,
+        "The mission has ended before this research was completed."
+      );
+    }
+  }
+
+  addLog("Successfully returned to Earth!", true);
+  endMission(true);
+  return;
+}
+  updateStage();
+
+  document.getElementById("sol-display").textContent =
+    `Sol ${state.sol}`;
+
+  renderBars();
+
+  // 順序：固定里程碑 → 排定研究 → 意外事件。
+  queueDueResearch();
+
+  if (
+    !state.highExposureAlertShown &&
+    state.radiationExposure >= 72 &&
+    Math.random() < 0.45
+  ) {
+    state.highExposureAlertShown = true;
+
+    state.missionQueue.push({
+      kind: "radiation"
+    });
+  }
+
+  let chance = 0.14;
+
+  // 暫時保留目前 DONKI 對隨機事件機率的設定。
+  if (state.donki && state.donki.length > 0) {
+    chance += Math.min(
+      0.15,
+      state.donki.length * 0.03
+    );
+  }
+
+  if (
+    state.stage === 1 &&
+    state.humorousEventsTriggered < 2
+  ) {
+    chance = 0.28;
+  }
+
+  if (Math.random() < chance) {
+    state.missionQueue.push({
+      kind: "random"
+    });
+  }
+
+  // 保留原本的額外學習內容。
+  if (Math.random() < 0.35) {
+    if (state.apod && Math.random() < 0.4) {
+      addLog(
+        `NASA APOD: ${state.apod.title} ` +
+        `<a href="${state.apod.url}" target="_blank">View</a>`,
+        true
+      );
+    } else {
+      addLog(
+        "Daily Report: Mission systems checked.",
+        true
+      );
+    }
+  }
+
+
+  if (
+    state.pendingFollowUps.length &&
+    Math.random() < 0.3
+  ) {
+    addLog(
+      "Follow-up: " + state.pendingFollowUps.shift(),
+      true
+    );
+  }
+
+  if (Math.random() < 0.15) {
+    const narrative = getDONKINarrative();
+
+    if (narrative) {
+      addLog(`${narrative.title}: ${narrative.text}`);
+    }
+  }
+
+  processMissionQueue();
+}
+
+function getDONKINarrative() {
+  if (!state.donki || state.donki.length === 0) {
+    return null;
+  }
+
+  const event = state.donki[
+    Math.floor(Math.random() * state.donki.length)
+  ];
+
+  const date = event.date
+    ? event.date.slice(0, 10)
+    : "an unknown date";
+
+  return {
+    id: event.id,
+    type: "narrative",
+    title: "NASA Space Weather Report",
+
+    text:
+      `NASA recorded a solar energetic particle event ` +
+      `on ${date}. These high-energy particles can ` +
+      `increase radiation risks for astronauts in space.`,
+
+    source: event.source,
+    requiresDecision: false
+  };
+}
+  
+function renderBars() {
+  const labels = {
+    oxygen: "O₂ / Life Support",
+    power: "Power",
+    food: "Food",
+    shield: "Radiation Protection Condition",
+    morale: "Morale",
+    water: "Water"
+  };
+
+  const descriptions = {
+    oxygen: "Astronauts need oxygen to breathe. Without enough oxygen, the crew cannot survive.",
+    power: "Electricity keeps the spacecraft, life support systems, and equipment running.",
+    food: "Astronauts need food for energy and to stay healthy during their mission.",
+    shield: "Radiation protection helps keep astronauts safe from harmful radiation in space.",
+    morale: "Morale represents how happy and motivated the crew feels during the mission.",
+    water: "Water is essential for drinking, staying healthy, and growing food."
+  };
+
+  document.getElementById('resource-bars').innerHTML =
+    Object.keys(labels).map(k => {
+      const val = Math.round(state.resources[k]);
+      const color = val < 30 ? '#ef5350' : val < 60 ? '#ffa726' : '#66bb6a';
+
+      return `
+        <div class="bar-wrap">
+          <div class="bar-label">
+            <span>
+              <button class="resource-help" type="button"
+                onclick="toggleResourceHelp('${k}')">?</button>
+              ${labels[k]}
+            </span>
+            <span>${val}</span>
+          </div>
+
+          <div class="bar">
+            <div class="bar-fill"
+              style="width:${val}%;background:${color}">
+            </div>
+          </div>
+
+          <div class="resource-description" id="resource-help-${k}" hidden>
+            ${descriptions[k]}
+          </div>
+        </div>
+      `;
+    }).join('');
+}
+
+
+function toggleResourceHelp(key) {
+  const description = document.getElementById(`resource-help-${key}`);
+  description.hidden = !description.hidden;
+}
+
+function renderFocusButtons() {
+  document.getElementById('focus-buttons').innerHTML = focuses.map(f => {
+    const effectText = Object.entries(f.effect)
+      .map(([k, v]) => {
+        const label = k === 'oxygen' ? 'Oxygen' :
+                      k === 'power' ? 'Power' :
+                      k === 'food' ? 'Food' :
+                      k === 'water' ? 'Water' :
+                      k === 'shield' ? 'Shield' :
+                      k === 'morale' ? 'Morale' : k;
+
+        return `${label} ${v > 0 ? '+' : ''}${v}`;
+      })
+      .join(', ');
+
+    return `
+      <div style="display:flex;gap:6px;align-items:stretch;margin-bottom:8px;">
+        <button
+          class="${state.focus === f.id ? '' : 'secondary'}"
+          onclick="chooseFocus('${f.id}')"
+          style="flex:1;text-align:left;">
+          ${f.name}<br>
+          <small>${effectText}</small>
+        </button>
+
+        <button
+          class="secondary"
+          onclick="toggleFocusHelp('${f.id}')"
+          title="Learn more"
+          style="width:42px;flex-shrink:0;">
+          ?
+        </button>
+      </div>
+
+      <div id="focus-help-${f.id}"
+           style="display:none;padding:10px;margin-bottom:10px;background:rgba(128,128,128,0.12);border-radius:8px;">
+        <strong>${f.name}</strong>
+        <p>${f.description || ''}</p>
+        <small><strong>When to use:</strong> ${f.whenToUse || ''}</small>
+      </div>
+    `;
+  }).join('');
+}
+
+
+function toggleFocusHelp(id) {
+  const help = document.getElementById(`focus-help-${id}`);
+
+  if (help.style.display === 'none') {
+    help.style.display = 'block';
+  } else {
+    help.style.display = 'none';
+  }
+}
+  
+function chooseFocus(id) { state.focus = id; addLog(`Focus: ${focuses.find(x=>x.id===id).name}`); renderFocusButtons(); }
+function togglePause() {
+  if (
+    !state.running ||
+    window._currentEvent ||
+    state.waitingForReady ||
+    state.missionQueue.length
+  ) return;
+
+  state.paused = !state.paused;
+}
+function setSpeed(s) { state.speed = s; }
+
+function escapeReportText(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char])
+  );
+}
+
+function reportLink(url, label) {
+  const text = escapeReportText(label);
+
+  if (!/^https?:\/\//i.test(String(url || ""))) {
+    return text;
+  }
+
+  return (
+    `<a href="${escapeReportText(url)}" ` +
+    `target="_blank" rel="noopener noreferrer">` +
+    `${text}</a>`
+  );
+}
+
+function getMissionLogHtml() {
+  return state.log
+    .map(line => `<div>${line}</div>`)
+    .join("");
+}
+
+function addLog(msg, isDaily = false, category = "") {
+  const label =
+    category || (isDaily ? "Report" : "Mission");
+
+  const content =
+    `<strong>Sol ${state.sol} · ` +
+    `${escapeReportText(label)}</strong>: ${msg}`;
+
+  const line = isDaily
+    ? `<span class="daily-report">${content}</span>`
+    : content;
+
+  state.log.push(line);
+
+  const el = document.getElementById("log");
+
+  if (el) {
+    el.innerHTML = getMissionLogHtml();
+    el.scrollTop = el.scrollHeight;
+  }
+}  
+
+
+function tryAstronautNarrative() {
+  if (Math.random() >= 0.1) return;
+
+  const available = astronautNarratives.filter(
+    event => !state.usedNarratives.has(event.id)
+  );
+
+  if (available.length === 0) return;
+
+  const event = available[
+    Math.floor(Math.random() * available.length)
+  ];
+
+  state.usedNarratives.add(event.id);
+
+  addLog(
+    `<strong>${event.title}</strong>: ${event.text} ` +
+    `<a href="${event.source}" target="_blank">NASA Source</a>`,
+    true
+  );
+}
+
+const astronautNarratives = [
+  {
+    id: "sally_ride",
+    title: "Sally Ride — Breaking Barriers",
+    text:
+      "On June 18, 1983, Sally Ride became the first " +
+      "American woman in space aboard Challenger. " +
+      "She helped operate the shuttle's robotic arm.",
+    source: "https://www.nasa.gov/people/sally-ride/",
+    type: "historical"
+  },
+  {
+    id: "peggy_whitson",
+    title: "Peggy Whitson — Space Station Commander",
+    text:
+      "Peggy Whitson became the first woman to command " +
+      "the International Space Station in 2007. " +
+      "She also conducted scientific research in orbit.",
+    source: "https://www.nasa.gov/",
+    type: "historical"
+  },
+  {
+    id: "mae_jemison",
+    title: "Mae Jemison — Science and Exploration",
+    text:
+      "In 1992, Mae Jemison became the first African " +
+      "American woman in space. She was also a physician " +
+      "and scientist.",
+    source: "https://www.nasa.gov/",
+    type: "historical"
+  },
+  {
+    id: "christina_koch",
+    title: "Christina Koch — A Long Journey",
+    text:
+      "Christina Koch spent 328 consecutive days in space, " +
+      "setting a record for the longest single spaceflight " +
+      "by a woman.",
+    source: "https://www.nasa.gov/",
+    type: "historical"
+  }
+];
+  
+function getEventPool() {
+  const pool = [];
+  const loc = state.location;
+  const locType = loc?.type || "moon";
+  const stage = state.stage;
+
+  // ===== Mars-specific =====
+  if (locType === "mars" && stage >= 2 && stage < 5) {
+    pool.push({
+      id: "mars_dust",
+      title: "Dust on Solar Arrays",
+      desc: "Dust is covering the solar panels and reducing power.",
+      fact: '<a href="https://trek.nasa.gov/mars/" target="_blank">Mars Trek</a>',
+      options: [
+        { text: "Go outside to clean them", effect: { power: 10, oxygen: -4 }, tradeoff: "Restore power, use oxygen" },
+        { text: "Use less power", effect: { power: -2, morale: -3 }, tradeoff: "Save power" },
+        { text: "Wait and see", effect: { power: -4 }, tradeoff: "No immediate cost" }
+      ]
+    });
+  }
+
+  // ===== Moon-specific =====
+  if (locType === "moon" && stage >= 2 && stage < 5) {
+    pool.push({
+      id: "moon_temp",
+      title: "Extreme Temperature",
+      desc: "The Moon gets very hot and very cold. The temperature control system is working hard.",
+      options: [
+        { text: "Use more power for cooling/heating", effect: { power: -6, shield: 2 }, tradeoff: "Stable temperature, uses power" },
+        { text: "Adjust work schedule", effect: { morale: -2, power: -1 }, tradeoff: "Less comfort, save some power" },
+        { text: "Do nothing extra", effect: { power: -3, morale: -1 }, tradeoff: "Risk of problems later" }
+      ]
+    });
+  }
+
+  // ===== Station-specific =====
+  if (locType === "station" && stage >= 2 && stage < 5) {
+    pool.push({
+      id: "station_waste",
+      title: "Waste Water System",
+      desc: "The water recycling system needs attention.",
+      options: [
+        { text: "Fix it now", effect: { power: -3, water: 5 }, tradeoff: "Better water, uses power" },
+        { text: "Use backup system", effect: { water: -2, morale: -1 }, tradeoff: "Temporary solution" },
+        { text: "Wait", effect: { water: -4 }, tradeoff: "May get worse" }
+      ]
+    });
+  }
+
+  // ===== Common solar storm (all locations, more relevant in transit & surface) =====
+  if (stage <= 4) {
+    pool.push({
+      id:"solar_particle_event",
+      title: "Solar Particle Event",
+      desc: state.donki && state.donki.length > 0
+          ? `Solar particle alert! Help your crew stay safe!! NASA saw this on ${state.donki[0].date ? state.donki[0].date.slice(0, 10) : "a recent day"}.`
+          : "Solar particle alert! Help your crew stay safe! Radiation is higher now.",
+      fact: '<a href="https://ccmc.gsfc.nasa.gov/tools/DONKI/" target="_blank">DONKI Space Weather</a>',
+      options: [
+        { text: "Everyone go to the shelter", effect: { shield: 9, power: -7, morale: -1 }, tradeoff: "Best protection, uses a lot of power" },
+        { text: "Partial shelter", effect: { shield: 5, power: -3 }, tradeoff: "Balanced choice" },
+        { text: "Keep working", effect: { shield: -6, morale: -2 }, tradeoff: "Save power, higher risk" }
+      ]
+    });
+  }
+
+  // ===== Return phase events =====
+  if (stage === 5) {
+    pool.push({
+      id: "return_check",
+      title: "Return System Check",
+      desc: "Time to check the systems before heading home.",
+      options: [
+        { text: "Full system check", effect: { power: -4, morale: 2 }, tradeoff: "Safer return" },
+        { text: "Quick check", effect: { power: -1 }, tradeoff: "Faster but less sure" },
+        { text: "Skip extra checks", effect: { morale: -2 }, tradeoff: "Save time and power" }
+      ]
+    });
+  }
+
+  const stormDesc = (state.donki && state.donki.length > 0)
+    ? `Solar particle risk elevated. NASA DONKI recorded ${state.donki.length} SEP event(s) recently.`
+    : "Solar particle event approaching.";
+  pool.push({
+    id: "solar_storm", title: "Solar Storm",
+    desc: stormDesc,
+    fact: '<a href="https://ccmc.gsfc.nasa.gov/tools/DONKI/" target="_blank">DONKI Space Weather</a>',
+    options: [
+      { text: "All to shelter", effect: { shield: 9, power: -7, morale: -1 }, tradeoff: "High protection, high power cost" },
+      { text: "Partial shelter", effect: { shield: 5, power: -3 }, tradeoff: "Balanced" },
+      { text: "Continue", effect: { shield: -8, morale: -3 }, tradeoff: "Save power, higher risk" }
+    ]
+  });
+
+
+  if (state.stage === 5) {
+    pool.push({
+      id: "meteor", title: "Meteoroid Strike",
+      desc: "Small impact detected on hull.",
+      options: [
+        { text: "Repair now", effect: { power: -4, shield: 3 }, tradeoff: "Fix damage" },
+        { text: "Temporary patch", effect: { shield: 1, morale: -2 }, tradeoff: "Quick but incomplete" },
+        { text: "Monitor", effect: { oxygen: -3 }, tradeoff: "Risk grows" }
+      ]
+    });
+  }
+
+  if (state.humorousEventsTriggered < 2 && state.stage <= 2) {
+    pool.push(
+      {
+        id: "water_escape",
+        title: "Escaped Water Droplet",
+        desc: "A water droplet is floating toward equipment.",
+        fact: 'In microgravity, water forms spheres. <a href="https://www.youtube.com/watch?v=9ZEdApyi9Vw" target="_blank">Watch: Water on the ISS</a>',
+        humorous: true,
+        options: [
+          { text: "Catch and drink", effect: { morale: 3 }, tradeoff: "Fun but messy" },
+          { text: "Absorb it", effect: { power: -1 }, tradeoff: "Clean recovery" },
+          { text: "Isolate first", effect: { power: -2 }, tradeoff: "Safer" }
+        ],
+        followUp: ["Water droplet residue found later."]
+      },
+      {
+        id: "cookie_crumbs",
+        title: "Cookie Crumb Blizzard",
+        desc: "Cookie crumbs floated everywhere after someone opened a pack.",
+        fact: 'Small particles float indefinitely in space. <a href="https://svs.gsfc.nasa.gov/11640" target="_blank">NASA: Particles in Microgravity</a>',
+        humorous: true,
+        options: [
+          { text: "Vacuum everything", effect: { power: -1, morale: -1 }, tradeoff: "Clean but time-consuming" },
+          { text: "Clean only near gear", effect: { morale: 1 }, tradeoff: "Faster, some crumbs remain" },
+          { text: "Snack and clean", effect: { morale: 4 }, tradeoff: "Higher morale, less efficient" }
+        ],
+        followUp: ["Cookie crumbs later found in a vent."]
+      }
+    );
+  }
+  pool.push({
+    id: "radiation_check",
+    title: "Elevated Radiation Alert",
+    desc: "Radiation levels are higher than expected.",
+    fact: 'Real ISS radiation measurements: <a href="https://visualization.osdr.nasa.gov/radlab/gui/data-api/" target="_blank">RadLab</a>',
+    options: [
+      {
+        text: "Prepare the radiation shelter",
+        effect: { shield: 5, power: -5 },
+        exposure: 1,
+        tradeoff: "Improve protection, use electricity"
+      },
+      {
+        text: "Cancel outdoor activities",
+        effect: { morale: -2 },
+        exposure: 3,
+        tradeoff: "Reduce exposure, delay activities"
+      },
+      {
+        text: "Continue as planned",
+        effect: { morale: 1 },
+        exposure: 8,
+        tradeoff: "Keep working, accept greater exposure"
+      }
+    ]
+  }); 
+  return pool;
+}
+
+// OSDR-inspired experiment content
+// OSDR / CSA inspired daily experiments (no decision needed)
+const researchSources = {
+  lettuce: {
+    label: "NASA OSDR — Space Lettuce",
+    url: "https://osdr.nasa.gov/bio/repo/data/studies/OSD-267"
+  },
+  lighting: {
+    label: "NASA OSDR — Plant Lighting",
+    url: "https://osdr.nasa.gov/bio/repo/data/studies/OSD-766"
+  },
+  radiation: {
+    label: "NASA RadLab — Radiation Data",
+    url: "https://visualization.osdr.nasa.gov/radlab/gui/data-api/"
+  },
+  toys: {
+    label: "NASA Toys in Space (STS-51D)",
+    url: "https://www.nasa.gov/mission/sts-51d/"
+  },
+  soda: {
+    label: "NASA STS-51F Carbonated Beverage",
+    url: "https://www.nasa.gov/mission/sts-51f/"
+  },
+  moon_gravity: {
+    label: "NASA Moon Gravity",
+    url: "https://www.nasa.gov/general/how-much-would-you-weigh-on-other-planets/"
+  },
+  mars_gravity: {
+    label: "NASA Mars Gravity",
+    url: "https://www.nasa.gov/general/how-much-would-you-weigh-on-other-planets/"
+  },
+};
+
+// 所有項目都是根據真實研究改編的遊戲活動。
+// requirements 先保存設定，第二批才接上資源限制。
+// basic：正常完成任務時，預定保障的基礎研究。
+// challenge：第二批接上玩家選擇及資源需求。
+function makeResearch(
+  id,
+  name,
+  phase,
+  category,
+  sourceKey,
+  description,
+  requirements = {}
+) {
+  return {
+    id,
+    name,
+    phase,
+    category,
+    source: researchSources[sourceKey],
+    description,
+    requirements: { ...requirements },
+    success: `Research activity completed: ${name}.`
+  };
+}
+
+// 每個目的地共用的四項研究。
+// 去程：建立樣本起始紀錄、研究航行輻射。
+// 回程：分析微生物分布、檢查資料完整性。
+const commonResearch = [
+  makeResearch(
+    "seed_start",
+    "Seed Starting Record",
+    "outbound",
+    "basic",
+    "lettuce",
+    "Record the seeds' starting condition for a fair plant study."
+  ),
+  makeResearch(
+    "cruise_radiation",
+    "Radiation During Travel",
+    "outbound",
+    "basic",
+    "radiation",
+    "Explore how a radiation reading can change during a space journey."
+  ),
+  makeResearch(
+    "leaf_root_analysis",
+    "Leaves or Roots?",
+    "return",
+    "basic",
+    "lettuce",
+    "Explore whether leaves and roots can have different tiny microbes."
+  ),
+  makeResearch(
+    "radiation_data_quality",
+    "Find the Missing Reading",
+    "return",
+    "basic",
+    "radiation",
+    "Check a radiation record for missing measurements before drawing a conclusion."
+  )
+];
+
+const experimentsByType = {
+  station: [
+    ...commonResearch,
+    makeResearch(
+      "iss_light_recipe",
+      "Which Plant Light?",
+      "destination",
+      "challenge",
+      "lighting",
+      "Compare two light recipes for the station's plant experiment.",
+      { power: 25, water: 15 }
+    ),
+    makeResearch(
+      "iss_food_safety",
+      "Safe Space Salad",
+      "destination",
+      "challenge",
+      "lettuce",
+      "Test a simulated leaf sample for microbes before snack time.",
+      { power: 20 }
+    ),
+    makeResearch(
+      "toys_in_space",
+      "Toys in Space",
+      "destination",
+      "basic",
+      "toys",
+      "Watch a spinning top and a yo-yo float in microgravity. See how they behave without gravity pulling them down.",
+      {}
+    ),
+    makeResearch(
+      "soda_in_space",
+      "Soda in Space",
+      "destination",
+      "basic",
+      "soda",
+      "Try special space soda cans. In microgravity, bubbles stay mixed in the drink and astronauts get wet burps!",
+      {}
+    ),
+  ],
+
+  moon: [
+    ...commonResearch,
+    makeResearch(
+      "moon_radiation_record",
+      "Moon Radiation Detective",
+      "destination",
+      "basic",
+      "radiation",
+      "Explore a historical lunar radiation record."
+    ),
+    makeResearch(
+      "moon_light_trial",
+      "Moon Greenhouse Lights",
+      "destination",
+      "challenge",
+      "lighting",
+      "Try two plant-light recipes in a simulated Moon greenhouse.",
+      { power: 30, water: 20 }
+    ),
+    makeResearch(
+      "moon_food_safety",
+      "Moon Salad Safety",
+      "destination",
+      "challenge",
+      "lettuce",
+      "Test a simulated greenhouse leaf sample for microbes.",
+      { power: 20 }
+    ),
+    makeResearch(
+      "moon_leaf_nutrients",
+      "What's Inside a Leaf?",
+      "destination",
+      "challenge",
+      "lettuce",
+      "Compare plant nutrient measurements in a simulated Moon food study.",
+      { power: 25 }
+    ),
+    makeResearch(
+      "moon_jump_high",
+      "How High Can I Jump?",
+      "destination",
+      "basic",
+      "moon_gravity",
+      "On the Moon, gravity is only about 1/6 of Earth's. Try jumping!",
+      {},
+      "You jumped about 6 times higher than on Earth! You could dunk a basketball easily!"
+    ),
+    makeResearch(
+      "moon_jump_far",
+      "How Far Can I Jump?",
+      "destination",
+      "basic",
+      "moon_gravity",
+      "Lower gravity on the Moon lets you jump much farther.",
+      {},
+      "You jumped about 6 times farther! You could leap across a whole room!"
+    ),
+
+  ],
+
+  mars: [
+    ...commonResearch,
+    makeResearch(
+      "mars_radiation_record",
+      "Mars Radiation Detective",
+      "destination",
+      "basic",
+      "radiation",
+      "Explore a historical Mars-surface radiation record."
+    ),
+    makeResearch(
+      "mars_time_pattern",
+      "Radiation Through Time",
+      "destination",
+      "basic",
+      "radiation",
+      "Look for changes across several measurements from one Mars instrument."
+    ),
+    makeResearch(
+      "mars_environment_record",
+      "Greenhouse Weather",
+      "destination",
+      "basic",
+      "lighting",
+      "Record temperature and humidity in a simulated Mars greenhouse."
+    ),
+    makeResearch(
+      "mars_growth_measure",
+      "Measure a Growing Plant",
+      "destination",
+      "basic",
+      "lettuce",
+      "Measure plant growth in the simulated greenhouse and record the result."
+    ),
+    makeResearch(
+      "mars_light_trial",
+      "Red Light or Blue Light?",
+      "destination",
+      "challenge",
+      "lighting",
+      "Compare two plant-light recipes in the simulated Mars greenhouse.",
+      { power: 30, water: 20 }
+    ),
+    makeResearch(
+      "mars_food_safety",
+      "Safe Mars Salad",
+      "destination",
+      "challenge",
+      "lettuce",
+      "Test a simulated leaf sample for microbes before the crew eats it.",
+      { power: 20 }
+    ),
+    makeResearch(
+      "mars_leaf_nutrients",
+      "Mars Food Nutrients",
+      "destination",
+      "challenge",
+      "lettuce",
+      "Compare nutrient measurements from simulated greenhouse crops.",
+      { power: 25 }
+    ),
+    makeResearch(
+      "mars_harvest_trial",
+      "One Harvest or Several?",
+      "destination",
+      "challenge",
+      "lettuce",
+      "Compare harvesting a whole plant with picking a few leaves at a time.",
+      { power: 25, water: 25 }
+    ),
+    makeResearch(
+      "mars_jump_high",
+      "How High Can I Jump?",
+      "destination",
+      "basic",
+      "mars_gravity",
+      "Mars has about 1/3 of Earth's gravity. Jump and see!",
+      {},
+      "You jumped about 3 times higher than on Earth! You could jump over your best friend!"
+    ),
+    makeResearch(
+      "mars_jump_far",
+      "How Far Can I Jump?",
+      "destination",
+      "basic",
+      "mars_gravity",
+      "With weaker gravity on Mars, you can jump farther.",
+      {},
+      "You jumped about 3 times farther! You could jump over a small car!"
+    ),
+  ]
+};
+
+function distributeDays(start, end, count) {
+  if (!count) return [];
+
+  if (end < start) {
+    throw new Error("Invalid research schedule window.");
+  }
+
+  return Array.from(
+    { length: count },
+    (_, i) => start + Math.floor(i * (end - start + 1) / count)
+  );
+}
+
+function buildMissionExperiments(location) {
+  const definitions = experimentsByType[location.type];
+
+  if (!definitions) {
+    throw new Error(`Unknown destination type: ${location.type}`);
+  }
+
+  // 隨機抽樣：每次玩出現不同實驗
+  const target = location.experimentTarget || definitions.length;
+  const shuffled = [...definitions].sort(() => Math.random() - 0.5);
+  const selected = shuffled.slice(0, Math.min(target, shuffled.length));
+
+  const ids = selected.map(exp => exp.id);
+
+  if (new Set(ids).size !== ids.length) {
+    throw new Error("Duplicate research IDs found.");
+  }
+
+  const minimum = Math.ceil(selected.length * 0.6);
+  const basicCount = selected.filter(exp => exp.category === "basic").length;
+
+  if (basicCount < minimum) {
+    console.warn(`${location.type}: basic activities may be low after random selection`);
+  }
+  
+  const sd = location.stageDays;
+
+  const windows = {
+    outbound: [1, sd.arrival - 1],
+    destination: [sd.science, sd.return - 1],
+    return: [sd.return, sd.end - 1]
+  };
+
+  const result = [];
+
+  for (const phase of ["outbound", "destination", "return"]) {
+    const group = selected.filter(exp => exp.phase === phase);
+
+    const days = distributeDays(
+      windows[phase][0],
+      windows[phase][1],
+      group.length
+    );
+
+    group.forEach((exp, index) => {
+      result.push({
+        ...exp,
+        requirements: { ...exp.requirements },
+        scheduledDay: days[index],
+        status: "pending",
+        completedDay: null,
+        cancelledDay: null,
+        cancelReason: "",
+        result: ""
+      });
+    });
+  }
+
+  return result.sort((a, b) => a.scheduledDay - b.scheduledDay);
+}
+
+// 唯一的完成數同步入口。
+// 保留 experimentsDone，讓既有結算仍可讀取。
+function syncExperimentCounts() {
+  state.maxExperiments = state.missionExperiments.length;
+
+  state.minimumExperiments = Math.ceil(
+    state.maxExperiments * 0.6
+  );
+
+  state.experimentsDone = state.missionExperiments.filter(
+    exp => exp.status === "completed"
+  ).length;
+}
+
+// 每項研究只能從 pending 變成 completed 一次。
+// 已完成、已取消、或不存在的 ID 都不能計分。
+function completeExperiment(id, result = "") {
+  const exp = state.missionExperiments.find(
+    item => item.id === id
+  );
+
+  if (!exp || exp.status !== "pending") {
+    return false;
+  }
+
+  exp.status = "completed";
+  exp.completedDay = state.sol;
+  exp.result = result || "Observations recorded.";
+
+  updateProgress();
+
+  addLog(
+    `${escapeReportText(exp.name)} — ` +
+    escapeReportText(exp.result),
+    true,
+    "Science"
+  );
+
+  return true;
+}
+
+
+// Call this in advanceOneSol() for daily reports (no decision needed)
+function tryOSDRDailyReport() {
+  if (
+    !state.running ||
+    state.sol <= 0 ||
+    state.lastDailyReportDay === state.sol
+  ) return;
+
+  state.lastDailyReportDay = state.sol;
+
+  const completed = state.missionExperiments.filter(
+    exp =>
+      exp.status === "completed" &&
+      exp.completedDay === state.sol
+  ).length;
+
+  const cancelled = state.missionExperiments.filter(
+    exp =>
+      exp.status === "cancelled" &&
+      exp.cancelledDay === state.sol
+  ).length;
+
+  const decisions = state.decisions.filter(
+    item => item.day === state.sol
+  ).length;
+
+  const labels = {
+    oxygen: "O₂",
+    power: "Power",
+    food: "Food",
+    water: "Water",
+    shield: "Protection",
+    morale: "Morale"
+  };
+
+  const changes = Object.entries(labels)
+    .map(([key, label]) => {
+      const current = state.resources[key];
+      const start = state.dayStartResources?.[key];
+
+      if (!Number.isFinite(current)) {
+        return `${label}: unavailable`;
+      }
+
+      const delta = Number.isFinite(start)
+        ? Number((current - start).toFixed(1))
+        : null;
+
+      return (
+        `${label} ${Math.round(current)}` +
+        (
+          delta === null
+            ? ""
+            : ` (${delta > 0 ? "+" : ""}${delta})`
+        )
+      );
+    })
+    .join(" · ");
+
+  addLog(
+    `Research completed: ${completed}; ` +
+    `cancelled: ${cancelled}; ` +
+    `crew decisions: ${decisions}.<br>${changes}`,
+    true,
+    "Daily Report"
+  );
+}
+
+// Optional: OSDR-related decision event (add inside getEventPool())
+function getOSDRDecisionEvent(experimentId) {
+  const exp = state.missionExperiments.find(
+    item => item.id === experimentId
+  );
+
+  if (!exp || exp.status !== "pending") return null;
+
+  const base = {
+    id: `research_${exp.id}`,
+    experimentId: exp.id,
+    title: `Research: ${exp.name}`,
+    desc: exp.description,
+
+    fact:
+      "Game activity inspired by real research. " +
+      `<a href="${exp.source.url}" target="_blank" ` +
+      `rel="noopener noreferrer">${exp.source.label}</a>`
+  };
+
+  // 休息代表直接跳過，不計分、不再安排。
+  const restOption = {
+    text: "I need a rest. Skip this activity.",
+    effect: {},
+    tradeoff:
+      "This activity will not count as completed and will not be offered again.",
+    researchAction: "rest"
+  };
+
+  // 基礎研究：參加或休息。
+  if (exp.category === "basic") {
+    return {
+      ...base,
+      options: [
+        {
+          text: "Yes! Join the research.",
+          effect: {},
+          tradeoff:
+            "Use the reserved research kit to record observations.",
+          researchAction: "complete",
+          researchResult:
+            "You joined the research and recorded the observations."
+        },
+        restOption
+      ]
+    };
+  }
+
+  // 挑戰研究：先檢查資源。
+  const missing = getMissingResearchResources(exp);
+
+  if (missing.length) {
+    return {
+      ...base,
+
+      desc:
+        `${exp.description} ` +
+        "The equipment cannot run with the supplies available.",
+
+      options: [
+        {
+          text: "Cancel this activity to protect the crew.",
+          effect: {},
+          tradeoff: missing.join("; "),
+          researchAction: "cancel",
+          cancelReason:
+            `Insufficient resources: ${missing.join("; ")}.`
+        },
+        restOption
+      ]
+    };
+  }
+
+  const requirements = Object.entries(exp.requirements || {})
+    .map(([key, value]) => `${key} at least ${value}`)
+    .join(", ");
+
+  const fullEffect = {
+    power: -3,
+    morale: 2
+  };
+
+  const basicEffect = {
+    power: -1,
+    morale: 1
+  };
+
+  if (exp.requirements.water) {
+    fullEffect.water = -2;
+    basicEffect.water = -1;
+  }
+
+  const canDelay =
+    state.sol < getResearchDeadline(exp);
+
+  return {
+    ...base,
+
+    desc:
+      `${exp.description} Equipment needs: ` +
+      `${requirements || "normal supplies"}.`,
+
+    options: [
+      {
+        text: "Collect the full data",
+        effect: fullEffect,
+        tradeoff:
+          "Power -3, morale +2" +
+          (exp.requirements.water ? ", water -2" : ""),
+        researchAction: "complete",
+        researchResult: "Full observations recorded."
+      },
+      {
+        text: "Collect the basic data",
+        effect: basicEffect,
+        tradeoff:
+          "Power -1, morale +1" +
+          (exp.requirements.water ? ", water -1" : ""),
+        researchAction: "complete",
+        researchResult: "Basic observations recorded."
+      },
+
+      ...(canDelay
+        ? [
+            {
+              text: "Try again next mission sol",
+              effect: {},
+              tradeoff:
+                "Not completed yet. Try again tomorrow before this phase ends.",
+              researchAction: "postpone"
+            }
+          ]
+        : []),
+
+      restOption
+    ]
+  };
+}
+  
+function triggerRandomEvent() {
+  if (
+    !state.running ||
+    state.waitingForReady ||
+    window._currentEvent
+  ) return;
+
+  let pool = getEventPool().filter(
+    ev => !ev.experimentId
+  );
+
+  const unused = pool.filter(
+    ev => !state.usedEvents.has(ev.id)
+  );
+
+  if (unused.length) {
+    pool = unused;
+  } else {
+    // 只重置隨機事件使用紀錄。
+    // 研究的 completed / cancelled 狀態不會被重置。
+    state.usedEvents.clear();
+  }
+
+  if (!pool.length) return;
+
+  const ev = pool[
+    Math.floor(Math.random() * pool.length)
+  ];
+
+  state.usedEvents.add(ev.id);
+
+  if (ev.humorous) {
+    state.humorousEventsTriggered++;
+  }
+
+  showEvent(ev);
+}
+
+function isSafeChoice(choice) {
+  const critical = ["oxygen", "water", "food", "power"];
+
+  return critical.every(key => {
+    const current = state.resources[key];
+    const change = choice.effect?.[key] || 0;
+
+    return current + change > 0;
+  });
+}
+
+function chooseCommanderDecision(ev, crewOpinions, playerVote) {
+  const votes = ev.options.map((_, i) =>
+    crewOpinions.filter(o => o.preferred === i).length +
+    (i === playerVote ? 1 : 0)
+  );
+
+  const ranked = ev.options
+    .map((_, i) => i)
+    .sort((a, b) =>
+      votes[b] - votes[a] ||
+      Number(isSafeChoice(ev.options[b])) -
+      Number(isSafeChoice(ev.options[a])) ||
+      a - b
+    );
+
+  // Prefer a safe option when one exists.
+  return ranked.find(i => isSafeChoice(ev.options[i]))
+    ?? ranked[0];
+}
+
+function showHighExposureAlert() {
+  state.paused = true;
+
+  const ev = {
+    id: "high_exposure_alert",
+    title: "Radiation Warning!",
+    desc: "The scientists say the astronauts have been in space for a while and have picked up more radiation than usual. Even if the shields look okay right now, too much radiation can make people feel tired or sick later.",
+    fact: "Real astronauts carefully watch radiation. Good shields help, but the radiation they already received does not disappear.",
+    options: [
+      {
+        text: "Fix the shields and stay inside more",
+        effect: { shield: 8, power: -6, morale: -1 },
+        tradeoff: "Safer, but uses more power",
+        exposureChange: -4
+      },
+      {
+        text: "Only do the most important experiments",
+        effect: { morale: -2, power: -2 },
+        tradeoff: "Do some science, but be careful",
+        isExperiment: true,
+        exposureChange: 2
+      },
+      {
+        text: "Keep working outside as planned",
+        effect: { morale: 2, power: 1 },
+        tradeoff: "Get more done now, but more radiation later",
+        exposureChange: 9
+      }
+    ]
+  };
+
+  // Re-use the existing showEvent if possible, or build a simple version:
+  showEvent(ev);
+}
+  
+function showEvent(ev) {
+  if (
+    !state.running ||
+    state.waitingForReady ||
+    window._currentEvent
+  ) return;
+
+  state.paused = true;
+
+  const token = ++state.interactionSerial;
+  state.activeInteractionToken = token;
+
+  const crewOpinions = state.crew.map(crew => {
+    let preferred = 0;
+
+    if (crew.bias === "power") {
+      preferred = ev.options.findIndex(
+        opt => (opt.effect?.power || 0) > -5
+      );
+    } else if (crew.bias === "safety") {
+      preferred = ev.options.findIndex(
+        opt => (opt.effect?.shield || 0) > 3
+      );
+    } else {
+      preferred = Math.floor(
+        Math.random() * ev.options.length
+      );
+    }
+
+    if (preferred < 0) preferred = 0;
+
+    return {
+      role: crew.role,
+      preferred,
+      reason:
+        `${crew.role} prioritizes ${crew.priority}.`
+    };
+  });
+
+  let html = `
+    <h3>${ev.title}</h3>
+    <p>${ev.desc}</p>
+  `;
+
+  if (ev.fact) {
+    html += `<div class="fact">${ev.fact}</div>`;
+  }
+
+  html += "<h4>Crew Opinions</h4>";
+
+  for (const opinion of crewOpinions) {
+    html += `
+      <div class="crew-vote">
+        ${opinion.reason}
+        Prefers option ${opinion.preferred + 1}.
+      </div>
+    `;
+  }
+
+  html += state.isCommander
+    ? "<p><strong>You are the Commander. Make the final decision:</strong></p>"
+    : "<p><strong>You are a Crew Member. Cast your vote:</strong></p>";
+
+  ev.options.forEach((opt, index) => {
+    html += `
+      <button
+        onclick="resolveEvent(${index}, ${token})"
+        style="display:block;width:100%;text-align:left;margin:4px 0"
+      >
+        ${opt.text}<br>
+        <small>${opt.tradeoff}</small>
+      </button>
+    `;
+  });
+
+  window._currentEvent = ev;
+  window._crewOpinions = crewOpinions;
+
+  setEventStatus(
+    "decision",
+    "Decision Required",
+    html
+  );
+}
+
+function resolveEvent(idx, token) {
+  const ev = window._currentEvent;
+
+  if (
+    !state.running ||
+    !ev ||
+    ev.resolved ||
+    !ev.options[idx] ||
+    token !== state.activeInteractionToken
+  ) return;
+
+  const crewOpinions = window._crewOpinions || [];
+
+  let finalIdx;
+  let decisionType;
+
+  if (ev.experimentId) {
+    // 是否參加研究，由玩家本人決定。
+    finalIdx = idx;
+    decisionType = "Your research choice";
+
+  } else if (state.isCommander) {
+    finalIdx = idx;
+    decisionType = "Commander decision";
+
+  } else {
+    // 一般任務事件保留投票機制。
+    finalIdx = chooseCommanderDecision(
+      ev,
+      crewOpinions,
+      idx
+    );
+
+    decisionType = finalIdx === idx
+      ? "Commander accepted your vote"
+      : "Commander selected another option";
+  }
+
+  // 保留安全覆核。
+  if (!isSafeChoice(ev.options[finalIdx])) {
+    const safeIdx = ev.options.findIndex(isSafeChoice);
+
+    if (safeIdx !== -1) {
+      finalIdx = safeIdx;
+      decisionType = "Safety override activated";
+    }
+  }
+
+  const choice = ev.options[finalIdx];
+  const moraleBeforeChoice = state.resources.morale;
+
+  // 先鎖定，避免重複點擊造成重複計分或扣資源。
+  ev.resolved = true;
+
+  window._currentEvent = null;
+  window._crewOpinions = null;
+  state.activeInteractionToken = null;
+
+  const exp = ev.experimentId
+    ? state.missionExperiments.find(
+        item => item.id === ev.experimentId
+      )
+    : null;
+
+  let outcome = "";
+
+  const staleResearch =
+    ev.experimentId &&
+    (!exp || exp.status !== "pending");
+
+  const missing =
+    exp && choice.researchAction === "complete"
+      ? getMissingResearchResources(exp)
+      : [];
+
+  const closed =
+    exp &&
+    (
+      exp.phase !== getResearchPhase() ||
+      state.sol > getResearchDeadline(exp)
+    );
+
+  if (staleResearch) {
+    outcome =
+      "This activity was already handled. " +
+      "No extra credit or supplies used.";
+
+  } else if (closed || missing.length) {
+    outcome = closed
+      ? "The research time window has closed."
+      : `Insufficient resources: ${missing.join("; ")}.`;
+
+    cancelExperiment(exp.id, outcome);
+
+  } else {
+    const changes = [];
+
+    for (const [key, value] of Object.entries(choice.effect || {})) {
+      if (state.resources[key] === undefined) continue;
+
+      const before = state.resources[key];
+
+      state.resources[key] = Math.min(
+        100,
+        Math.max(0, before + value)
+      );
+
+      const actual = state.resources[key] - before;
+
+      changes.push(
+        `${key} ${actual > 0 ? "+" : ""}` +
+        `${Number(actual.toFixed(2))}`
+      );
+    }
+
+    if (changes.length) {
+      addLog(`Result: ${changes.join(", ")}`);
+    }
+
+    // 保留目前的輻射計算。
+    if (choice.exposureChange) {
+      state.radiationExposure = Math.max(
+        0,
+        Math.min(
+          100,
+          state.radiationExposure + choice.exposureChange
+        )
+      );
+    }
+
+    
+    if (exp) {
+      if (choice.researchAction === "rest") {
+        exp.participation = "rested";
+
+        outcome =
+          "You rested. This research was not completed " +
+          "and earned no completion credit.";
+
+        cancelExperiment(
+          exp.id,
+          "Player chose to rest instead of doing this activity."
+        );
+
+      } else if (choice.researchAction === "complete") {
+        let researchResult = choice.researchResult;
+
+        if (
+          moraleBeforeChoice <= 0 &&
+          choice.text === "Collect the full data"
+        ) {
+          researchResult = "Basic observations recorded. " +
+            "Low crew morale reduced research efficiency.";
+
+          outcome =
+            `${exp.name}: completed with reduced research quality.`;
+        } else {
+          outcome =
+            `${exp.name}: completed. ${researchResult || ""}`;
+        }
+
+        completeExperiment(
+          exp.id,
+          researchResult
+        );
+
+      } else if (choice.researchAction === "postpone") {
+        if (state.sol < getResearchDeadline(exp)) {
+          exp.nextAttemptDay = state.sol + 1;
+
+          addLog(
+            `Research postponed: ${exp.name}. ` +
+            `Next attempt: Sol ${exp.nextAttemptDay}.`
+          );
+
+          outcome =
+            `${exp.name}: postponed until the next mission sol.`;
+
+        } else {
+          outcome =
+            "No research time remains in this phase.";
+
+          cancelExperiment(exp.id, outcome);
+        }
+
+      } else if (choice.researchAction === "cancel") {
+        outcome =
+          choice.cancelReason ||
+          "The crew cancelled this activity.";
+
+        cancelExperiment(exp.id, outcome);
+      }
+    }
+
+      if (ev.followUp?.length) {
+      state.pendingFollowUps.push(ev.followUp[0]);
+    }
+  }
+
+  state.decisions.push({
+    day: state.sol,
+    title: ev.title,
+    myChoice: ev.options[idx].text,
+    finalChoice: choice.text,
+    commanderDecision: decisionType,
+    outcome
+  });
+
+  addLog(
+    `${escapeReportText(ev.title)} — ` +
+    `${ev.experimentId || state.isCommander ? "My decision" : "My vote"}: ` +
+    escapeReportText(ev.options[idx].text),
+    false,
+    "Decision"
+  );
+
+  addLog(
+    `Final choice: ${escapeReportText(choice.text)} ` +
+    `(${escapeReportText(decisionType)})`,
+    false,
+    "Decision"
+  );
+
+  if (outcome) {
+    addLog(
+      `Outcome: ${escapeReportText(outcome)}`,
+      false,
+      "Decision"
+    );
+  }
+
+  updateProgress();
+  renderBars();
+
+  if (!checkMissionResources()) return;
+
+  showReadyPrompt(
+    "Decision recorded",
+    outcome
+  );
+}
+
+
+function endMission(success, reason = "") {
+  state.running = false;
+  if (state.interval) clearInterval(state.interval);
+
+  document.getElementById("game-screen").classList.add("hidden");
+  document.getElementById("end-screen").classList.remove("hidden");
+
+  const titleEl = document.getElementById("end-title");
+  const summaryEl = document.getElementById("end-summary");
+
+  const percent = state.maxExperiments > 0
+    ? Math.round((state.experimentsDone || 0) / state.maxExperiments * 100)
+    : 0;
+
+  const quotes = success ? successQuotes : failureQuotes;
+  const quote = quotes[Math.floor(Math.random() * quotes.length)];
+
+  if (titleEl) {
+    titleEl.textContent = success ? "Welcome Home!" : "Mission Ended";
+  }
+
+  if (summaryEl) {
+    summaryEl.innerHTML = `
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
+        <div>
+          <p style="font-size: 1.1rem; margin-top: 0;">
+            ${success ? "You returned to Earth safely!" : "The mission ended early."}
+          </p>
+          <p><strong>Destination:</strong> ${state.location?.name || "Unknown"}</p>
+          <p><strong>Time:</strong> ${state.sol} sols</p>
+          <p><strong>Research:</strong> ${state.experimentsDone || 0} / ${state.maxExperiments || 0} (${percent}%)</p>
+          ${!success && reason ? `<p style="color: #ffa726;">${reason}</p>` : ""}
+        </div>
+
+        <div style="text-align: center; background: #1a2238; padding: 16px; border-radius: 10px;">
+          <p style="margin: 0 0 10px; font-size: 0.95rem; opacity: 0.9;">
+            See who is welcoming you back to Earth!
+          </p>
+          <img src="${quote.image}" alt="${quote.author}" 
+               style="width: 140px; height: 170px; object-fit: cover; border-radius: 8px; border: 2px solid #4fc3f7; margin-bottom: 10px;">
+          <div style="font-style: italic; background: #1e2a44; padding: 10px 12px; border-left: 4px solid #4fc3f7; border-radius: 4px; margin: 10px 0; text-align: left; font-size: 0.9rem;">
+            “${quote.quote}”
+          </div>
+          <div style="font-weight: bold;">— ${quote.author}</div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+</script>
+</body>
+</html>
