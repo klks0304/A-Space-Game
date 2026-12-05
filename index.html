@@ -216,12 +216,6 @@
       </div>
     </div>
 
-    function openModal(name) {
-      document.getElementById('modal-' + name).style.display = 'flex';
-    }
-    function closeModal(name) {
-      document.getElementById('modal-' + name).style.display = 'none';
-    }
       
     <div class="columns">
       <div>
@@ -253,6 +247,14 @@ function setVideoSpeed(speed) {
   video.playbackRate = speed;
   speedDisplay.textContent = speed.toFixed(1) + "x";
 }
+
+function openModal(name) {
+document.getElementById('modal-' + name).style.display = 'flex';
+}
+function closeModal(name) {
+document.getElementById('modal-' + name).style.display = 'none';
+}
+  
 // ========== PUT YOUR NASA API KEY HERE ==========
 const NASA_API_KEY = "DEMO_KEY";
 // ===============================================
